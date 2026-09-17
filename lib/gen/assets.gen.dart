@@ -1,0 +1,258 @@
+// dart format width=80
+
+/// GENERATED CODE - DO NOT MODIFY BY HAND
+/// *****************************************************
+///  FlutterGen
+/// *****************************************************
+
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
+
+import 'package:flutter/widgets.dart';
+
+class $AssetsColorsGen {
+  const $AssetsColorsGen();
+
+  /// File path: assets/colors/colors.xml
+  String get colors => 'assets/colors/colors.xml';
+
+  /// List of all assets
+  List<String> get values => [colors];
+}
+
+class $AssetsFontsGen {
+  const $AssetsFontsGen();
+
+  /// File path: assets/fonts/Inter.ttf
+  String get inter => 'assets/fonts/Inter.ttf';
+
+  /// File path: assets/fonts/Poppins-Bold.ttf
+  String get poppinsBold => 'assets/fonts/Poppins-Bold.ttf';
+
+  /// File path: assets/fonts/Poppins-Medium.ttf
+  String get poppinsMedium => 'assets/fonts/Poppins-Medium.ttf';
+
+  /// File path: assets/fonts/Poppins-Regular.ttf
+  String get poppinsRegular => 'assets/fonts/Poppins-Regular.ttf';
+
+  /// File path: assets/fonts/Poppins-SemiBold.ttf
+  String get poppinsSemiBold => 'assets/fonts/Poppins-SemiBold.ttf';
+
+  /// File path: assets/fonts/Poppins.ttf
+  String get poppins => 'assets/fonts/Poppins.ttf';
+
+  /// File path: assets/fonts/Urbanist.ttf
+  String get urbanist => 'assets/fonts/Urbanist.ttf';
+
+  /// List of all assets
+  List<String> get values => [
+    inter,
+    poppinsBold,
+    poppinsMedium,
+    poppinsRegular,
+    poppinsSemiBold,
+    poppins,
+    urbanist,
+  ];
+}
+
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/add_icon_blue.svg
+  String get addIconBlue => 'assets/icons/add_icon_blue.svg';
+
+  /// File path: assets/icons/arrow_left.svg
+  String get arrowLeft => 'assets/icons/arrow_left.svg';
+
+  /// File path: assets/icons/confirm_pass.svg
+  String get confirmPass => 'assets/icons/confirm_pass.svg';
+
+  /// File path: assets/icons/create_new_pass.svg
+  String get createNewPass => 'assets/icons/create_new_pass.svg';
+
+  /// File path: assets/icons/eye_open.svg
+  String get eyeOpen => 'assets/icons/eye_open.svg';
+
+  /// File path: assets/icons/reset_pass.svg
+  String get resetPass => 'assets/icons/reset_pass.svg';
+
+  /// File path: assets/icons/setu_logo.svg
+  String get setuLogo => 'assets/icons/setu_logo.svg';
+
+  /// File path: assets/icons/verify_email.svg
+  String get verifyEmail => 'assets/icons/verify_email.svg';
+
+  /// List of all assets
+  List<String> get values => [
+    addIconBlue,
+    arrowLeft,
+    confirmPass,
+    createNewPass,
+    eyeOpen,
+    resetPass,
+    setuLogo,
+    verifyEmail,
+  ];
+}
+
+class $AssetsImagesGen {
+  const $AssetsImagesGen();
+
+  /// File path: assets/images/a_logo.png
+  AssetGenImage get aLogo => const AssetGenImage('assets/images/a_logo.png');
+
+  /// File path: assets/images/left_glow.png
+  AssetGenImage get leftGlow =>
+      const AssetGenImage('assets/images/left_glow.png');
+
+  /// File path: assets/images/logo_glosy.png
+  AssetGenImage get logoGlosy =>
+      const AssetGenImage('assets/images/logo_glosy.png');
+
+  /// File path: assets/images/logo_setu.png
+  AssetGenImage get logoSetu =>
+      const AssetGenImage('assets/images/logo_setu.png');
+
+  /// File path: assets/images/logo_with_text.png
+  AssetGenImage get logoWithText =>
+      const AssetGenImage('assets/images/logo_with_text.png');
+
+  /// File path: assets/images/onboarding1.png
+  AssetGenImage get onboarding1 =>
+      const AssetGenImage('assets/images/onboarding1.png');
+
+  /// File path: assets/images/onboarding2.png
+  AssetGenImage get onboarding2 =>
+      const AssetGenImage('assets/images/onboarding2.png');
+
+  /// File path: assets/images/onboarding3.png
+  AssetGenImage get onboarding3 =>
+      const AssetGenImage('assets/images/onboarding3.png');
+
+  /// File path: assets/images/right_glow.png
+  AssetGenImage get rightGlow =>
+      const AssetGenImage('assets/images/right_glow.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    aLogo,
+    leftGlow,
+    logoGlosy,
+    logoSetu,
+    logoWithText,
+    onboarding1,
+    onboarding2,
+    onboarding3,
+    rightGlow,
+  ];
+}
+
+class $AssetsLottieGen {
+  const $AssetsLottieGen();
+
+  /// File path: assets/lottie/wave_lottie.json
+  String get waveLottie => 'assets/lottie/wave_lottie.json';
+
+  /// List of all assets
+  List<String> get values => [waveLottie];
+}
+
+class Assets {
+  const Assets._();
+
+  static const $AssetsColorsGen colors = $AssetsColorsGen();
+  static const $AssetsFontsGen fonts = $AssetsFontsGen();
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
+  static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLottieGen lottie = $AssetsLottieGen();
+}
+
+class AssetGenImage {
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+    this.animation,
+  });
+
+  final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
+  final AssetGenImageAnimation? animation;
+
+  Image image({
+    Key? key,
+    AssetBundle? bundle,
+    ImageFrameBuilder? frameBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? scale,
+    double? width,
+    double? height,
+    Color? color,
+    Animation<double>? opacity,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    AlignmentGeometry alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = true,
+    bool isAntiAlias = false,
+    String? package,
+    FilterQuality filterQuality = FilterQuality.medium,
+    int? cacheWidth,
+    int? cacheHeight,
+  }) {
+    return Image.asset(
+      _assetName,
+      key: key,
+      bundle: bundle,
+      frameBuilder: frameBuilder,
+      errorBuilder: errorBuilder,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      scale: scale,
+      width: width,
+      height: height,
+      color: color,
+      opacity: opacity,
+      colorBlendMode: colorBlendMode,
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+      centerSlice: centerSlice,
+      matchTextDirection: matchTextDirection,
+      gaplessPlayback: gaplessPlayback,
+      isAntiAlias: isAntiAlias,
+      package: package,
+      filterQuality: filterQuality,
+      cacheWidth: cacheWidth,
+      cacheHeight: cacheHeight,
+    );
+  }
+
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
+}
+
+class AssetGenImageAnimation {
+  const AssetGenImageAnimation({
+    required this.isAnimation,
+    required this.duration,
+    required this.frames,
+  });
+
+  final bool isAnimation;
+  final Duration duration;
+  final int frames;
+}
