@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'features/auth/sign_in/presentation/signin_screen.dart';
 import 'features/splash/view_models/splash_view_model.dart';
+import 'features/splash/presentation/splash_screen.dart';
 import 'home_screen.dart';
-import 'onboarding/onboarding_screen.dart';
 
 class Loading extends StatefulWidget {
   const Loading({super.key});
@@ -26,7 +26,7 @@ class _LoadingState extends State<Loading> {
     final viewModel = context.watch<SplashViewModel>();
 
     if (!viewModel.isReady) {
-      return const OnboardingScreen();
+      return const SplashScreen();
     }
 
     return viewModel.isAuthenticated
