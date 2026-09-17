@@ -20,6 +20,9 @@ class AppColors {
   /// Color: #FF000000
   static const Color c000000 = Color(0xFF000000);
 
+  /// Color: #FF051017
+  static const Color c051017 = Color(0xFF051017);
+
   /// Color: #FF303030
   static const Color c303030 = Color(0xFF303030);
 
@@ -29,6 +32,6 @@ class AppColors {
   /// Color: #FFADADAD
   static const Color cADADAD = Color(0xFFADADAD);
 
-  /// Color: #FFFFFFF8
-  static const Color scaffoldColor = Color(0xFFFFFFF8);
+  /// Color: #FF051017
+  static const Color scaffoldColor = Color(0xFF051017);
 }

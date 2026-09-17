@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:setuchat/features/auth/sign_in/presentation/signin_screen.dart';
 import 'package:setuchat/features/navigation_screen.dart';
+import 'package:setuchat/features/splash/presentation/splash_screen.dart';
 import 'package:setuchat/home_screen.dart';
 import 'package:setuchat/onboarding/onboarding_screen.dart';
 
@@ -12,6 +13,7 @@ final class Routes {
   static final Routes _routes = Routes._internal();
   Routes._internal();
   static Routes get instance => _routes;
+  static const String splashScreen = '/splash_screen';
   static const String signinScreen = '/signin_screen';
   static const String navigationScreen = '/navigation_screen';
   static const String homeScreen = '/home_screen';
@@ -25,6 +27,16 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.splashScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: const SplashScreen(),
+                settings: settings,
+              )
+            : CupertinoPageRoute(
+                builder: (context) => const SplashScreen(),
+              );
+
       case Routes.navigationScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

@@ -2,7 +2,8 @@
 <colors>
 
   <color name="allPrimaryColor">#FF6E0B08</color>
-  <color name="scaffoldColor">#FFFFFFF8</color>
+  <color name="scaffoldColor">#FF051017</color>
+  <color name="c051017">#FF051017</color>
 
   <color name="c000000">#FF000000</color>
   <color name="c4C956C">#FF4C956C</color>

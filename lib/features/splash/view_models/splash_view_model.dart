@@ -12,10 +12,19 @@ class SplashViewModel extends BaseViewModel {
   bool get isReady => _isReady;
   bool get isAuthenticated => _authRepository.isLoggedIn();
 
-  Future<void> init() async {
+  Future<void> init({
+    Duration minDisplayDuration = const Duration(milliseconds: 1500),
+  }) async {
     setBusy(true);
     try {
-      await _authRepository.initializeAppSession();
+      final tasks = <Future<dynamic>>[
+        _authRepository.initializeAppSession(),
+      ];
+      if (minDisplayDuration > Duration.zero) {
+        tasks.add(Future.delayed(minDisplayDuration));
+      }
+      await Future.wait(tasks);
+
       if (_authRepository.isLoggedIn()) {
         final token = _authRepository.getAccessToken();
         if (token != null && token.isNotEmpty) {
