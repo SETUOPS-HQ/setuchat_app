@@ -13,7 +13,7 @@ class SplashViewModel extends BaseViewModel {
   bool get isAuthenticated => _authRepository.isLoggedIn();
 
   Future<void> init({
-    Duration minDisplayDuration = const Duration(milliseconds: 1500),
+    Duration minDisplayDuration = const Duration(milliseconds: 2200),
   }) async {
     setBusy(true);
     try {

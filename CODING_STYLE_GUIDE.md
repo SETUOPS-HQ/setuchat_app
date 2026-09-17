@@ -307,3 +307,25 @@ class _SigninViewContent extends StatelessWidget {
 | **Architecture** | Followed Clean MVVM matching `lib/features/<feature>/` folder structure? |  |
 | **State Management** | Used **Provider ONLY** (`ChangeNotifierProvider`, `BaseViewModel`, `context.watch/read`)? (NO GetX/Bloc) |  |
 | **Dependency Injection** | Registered in `helpers/di.dart` via `locator`? |  |
+| **Responsiveness** | No hardcoded fixed heights/widths causing overflow on small/large devices? |  |
+
+---
+
+## 9. Responsive Layout & Screen Flow Conventions
+
+###  Strict Responsive Design:
+1. **Never use rigid, hardcoded fixed heights/widths** that assume a single phone size (e.g. `height: 340.h` in a scrollless viewport).
+2. **Use Flexible Layouts**: Combine `Expanded`, `Flexible`, `LayoutBuilder`, `FittedBox`, and `BoxFit.contain` so illustrations and content expand/contract fluidly across small phones (e.g. 320w / 640h), standard devices, foldables, and tablets.
+3. **Text Scaling Safety**: Wrap prominent title lines in `FittedBox(fit: BoxFit.scaleDown)` to prevent accidental wrapping or vertical clipping on narrow viewports.
+
+### 🚀 App Lifecycle & Screen Navigation Flow:
+```text
+App Launch -> SplashScreen (Logo centered, #051017 bg, 2.2s display)
+                 ↓ (Animated Transition)
+             Loading Check
+             ├── Not Authenticated ➔ OnboardingScreen (1/3 -> 2/3 -> 3/3 -> Get Started)
+             │                          ↓
+             │                      SigninScreen
+             └── Authenticated     ➔ HomeScreen
+```
+

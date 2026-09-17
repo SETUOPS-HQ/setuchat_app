@@ -82,7 +82,7 @@ class UtillScreenMobile extends StatelessWidget {
       builder: (_, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Priche',
+          title: 'SetuChat',
           theme: ThemeData(
             fontFamily: 'Poppins',
             primarySwatch: CustomTheme.kToDark,

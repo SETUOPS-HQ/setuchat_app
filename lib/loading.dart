@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'features/auth/sign_in/presentation/signin_screen.dart';
+import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'features/splash/view_models/splash_view_model.dart';
 import 'features/splash/presentation/splash_screen.dart';
 import 'home_screen.dart';
@@ -25,12 +25,15 @@ class _LoadingState extends State<Loading> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<SplashViewModel>();
 
-    if (!viewModel.isReady) {
-      return const SplashScreen();
-    }
-
-    return viewModel.isAuthenticated
-        ? const HomeScreen()
-        : const SigninScreen();
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 600),
+      switchInCurve: Curves.easeInOut,
+      switchOutCurve: Curves.easeInOut,
+      child: !viewModel.isReady
+          ? const SplashScreen(key: ValueKey('splash_screen'))
+          : (viewModel.isAuthenticated
+              ? const HomeScreen(key: ValueKey('home_screen'))
+              : const OnboardingScreen(key: ValueKey('onboarding_screen'))),
+    );
   }
 }

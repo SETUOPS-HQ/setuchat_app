@@ -6,6 +6,7 @@ import '../features/auth/sign_in/data/auth_local_data_source.dart';
 import '../features/auth/sign_in/data/auth_remote_data_source.dart';
 import '../features/auth/sign_in/repositories/auth_repository.dart';
 import '../features/auth/sign_in/view_models/signin_view_model.dart';
+import '../features/onboarding/view_models/onboarding_view_model.dart';
 import '../features/splash/view_models/splash_view_model.dart';
 
 final locator = GetIt.instance;
@@ -38,5 +39,8 @@ void diSetUp() {
   );
   locator.registerFactory<SigninViewModel>(
     () => SigninViewModel(authRepository: locator<AuthRepository>()),
+  );
+  locator.registerFactory<OnboardingViewModel>(
+    () => OnboardingViewModel(),
   );
 }
