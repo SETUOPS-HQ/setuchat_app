@@ -1,9 +1,8 @@
 // ignore_for_file: unused_element
 
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:setuchat/features/auth/sign_in/presentation/signin_screen.dart';
+import 'package:setuchat/features/auth/sign_up/presentation/signup_screen.dart';
 import 'package:setuchat/features/navigation_screen.dart';
 import 'package:setuchat/features/splash/presentation/splash_screen.dart';
 import 'package:setuchat/home_screen.dart';
@@ -15,6 +14,7 @@ final class Routes {
   static Routes get instance => _routes;
   static const String splashScreen = '/splash_screen';
   static const String signinScreen = '/signin_screen';
+  static const String signupScreen = '/signup_screen';
   static const String navigationScreen = '/navigation_screen';
   static const String homeScreen = '/home_screen';
   static const String onboardingScreen = '/onboarding_screen';
@@ -28,50 +28,40 @@ final class RouteGenerator {
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.splashScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(
-                widget: const SplashScreen(),
-                settings: settings,
-              )
-            : CupertinoPageRoute(
-                builder: (context) => const SplashScreen(),
-              );
+        return _FadedTransitionRoute(
+          widget: const SplashScreen(),
+          settings: settings,
+        );
 
       case Routes.navigationScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(
-                widget: const NavigationScreen(),
-                settings: settings,
-              )
-            : CupertinoPageRoute(
-                builder: (context) => const NavigationScreen(),
-              );
+        return _FadedTransitionRoute(
+          widget: const NavigationScreen(),
+          settings: settings,
+        );
 
       case Routes.signinScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(
-                widget: const SigninScreen(),
-                settings: settings,
-              )
-            : CupertinoPageRoute(builder: (context) => const SigninScreen());
+        return _FadedTransitionRoute(
+          widget: const SigninScreen(),
+          settings: settings,
+        );
+
+      case Routes.signupScreen:
+        return _FadedTransitionRoute(
+          widget: const SignupScreen(),
+          settings: settings,
+        );
 
       case Routes.homeScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(
-                widget: const HomeScreen(),
-                settings: settings,
-              )
-            : CupertinoPageRoute(builder: (context) => const HomeScreen());
+        return _FadedTransitionRoute(
+          widget: const HomeScreen(),
+          settings: settings,
+        );
 
       case Routes.onboardingScreen:
-        return Platform.isAndroid
-            ? _FadedTransitionRoute(
-                widget: const OnboardingScreen(),
-                settings: settings,
-              )
-            : CupertinoPageRoute(
-                builder: (context) => const OnboardingScreen(),
-              );
+        return _FadedTransitionRoute(
+          widget: const OnboardingScreen(),
+          settings: settings,
+        );
 
       default:
         return null;
@@ -87,7 +77,7 @@ class _FadedTransitionRoute extends PageRouteBuilder {
   _FadedTransitionRoute({required this.widget, required this.settings})
     : super(
         settings: settings,
-        reverseTransitionDuration: const Duration(milliseconds: 1),
+        reverseTransitionDuration: const Duration(milliseconds: 200),
         pageBuilder:
             (
               BuildContext context,
@@ -96,7 +86,7 @@ class _FadedTransitionRoute extends PageRouteBuilder {
             ) {
               return widget;
             },
-        transitionDuration: const Duration(milliseconds: 1),
+        transitionDuration: const Duration(milliseconds: 220),
         transitionsBuilder:
             (
               BuildContext context,
@@ -104,9 +94,22 @@ class _FadedTransitionRoute extends PageRouteBuilder {
               Animation<double> secondaryAnimation,
               Widget child,
             ) {
+              final fadeIn = CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeOutQuad,
+                reverseCurve: Curves.easeInQuad,
+              );
+              final fadeOut = CurvedAnimation(
+                parent: secondaryAnimation,
+                curve: Curves.easeInQuad,
+                reverseCurve: Curves.easeOutQuad,
+              );
               return FadeTransition(
-                opacity: CurvedAnimation(parent: animation, curve: Curves.ease),
-                child: child,
+                opacity: fadeIn,
+                child: FadeTransition(
+                  opacity: Tween<double>(begin: 1.0, end: 0.0).animate(fadeOut),
+                  child: child,
+                ),
               );
             },
       );

@@ -17,5 +17,13 @@
   <color name="c107FF8">#FF107FF8</color>
   <color name="c01D4F2">#FF01D4F2</color>
 
-
+  <!-- Auth Colors -->
+  <color name="c3660ED">#FF3660ED</color>
+  <color name="c06DEB7">#FF06DEB7</color>
+  <color name="cDDDDDD">#FFDDDDDD</color>
+  <color name="c111111">#FF111111</color>
+  <color name="c0D1924">#FF0D1924</color>
+  <color name="c182A3A">#FF182A3A</color>
+  <color name="c7C90A2">#FF7C90A2</color>
+  <color name="c54687C">#FF54687C</color>
 </colors>

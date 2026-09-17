@@ -34,9 +34,36 @@ class _OnboardingViewContentState extends State<_OnboardingViewContent> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(AssetImage(Assets.images.onboarding1.path), context);
-    precacheImage(AssetImage(Assets.images.onboarding2.path), context);
-    precacheImage(AssetImage(Assets.images.onboarding3.path), context);
+    precacheImage(
+      AssetImage(Assets.images.onboarding1.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.onboarding2.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.onboarding3.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.logoWithText.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.leftGlow.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.rightGlow.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
   }
 
   @override
