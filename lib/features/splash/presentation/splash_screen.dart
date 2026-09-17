@@ -39,6 +39,14 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(AssetImage(Assets.images.onboarding1.path), context);
+    precacheImage(AssetImage(Assets.images.onboarding2.path), context);
+    precacheImage(AssetImage(Assets.images.onboarding3.path), context);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -55,22 +63,23 @@ class _SplashScreenState extends State<SplashScreen>
       ),
       child: Scaffold(
         backgroundColor: AppColors.scaffoldColor,
-        body: Container(
-          width: double.infinity,
-          height: double.infinity,
-          color: AppColors.scaffoldColor,
-          child: Center(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: Assets.images.logoGlosy.image(
-                  width: 750.w,
-                  height: 750.h,
-                  fit: BoxFit.contain,
+        body: SizedBox.expand(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Center(
+                child: FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: ScaleTransition(
+                    scale: _scaleAnimation,
+                    child: Assets.images.logoGlosy.image(
+                      width: 750.w,
+                      height: 750.h,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

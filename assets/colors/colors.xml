@@ -10,5 +10,12 @@
   <color name="cADADAD">#FFADADAD</color>
   <color name="c303030">#FF303030</color>
 
+  <!-- Onboarding Colors -->
+  <color name="c0C8DF8">#FF0C8DF8</color>
+  <color name="c06C8F7">#FF06C8F7</color>
+  <color name="c078DFB">#FF078DFB</color>
+  <color name="c107FF8">#FF107FF8</color>
+  <color name="c01D4F2">#FF01D4F2</color>
+
 
 </colors>
