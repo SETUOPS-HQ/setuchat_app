@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:setuchat/core/base/base_view_model.dart';
 import 'package:setuchat/features/auth/sign_in/models/login_request.dart';
 import 'package:setuchat/features/auth/sign_in/models/user_model.dart';
-import 'package:setuchat/features/auth/sign_in/repositories/auth_repository.dart';
+import 'package:setuchat/features/auth/sign_in/view_models/signin_view_model.dart';
+import 'package:setuchat/features/auth/sign_up/view_models/signup_view_model.dart';
 import 'package:setuchat/features/splash/view_models/splash_view_model.dart';
 
 class TestViewModel extends BaseViewModel {
@@ -19,48 +20,8 @@ class TestViewModel extends BaseViewModel {
   }
 }
 
-class _FakeAuthRepository implements AuthRepository {
-  bool _isLoggedIn = false;
-  String? _token;
-
-  _FakeAuthRepository({bool loggedIn = false, String? token})
-    : _isLoggedIn = loggedIn,
-      _token = token;
-
-  @override
-  Future<void> initializeAppSession() async {}
-
-  @override
-  bool isLoggedIn() => _isLoggedIn;
-
-  @override
-  String? getAccessToken() => _token;
-
-  @override
-  String? getUserId() => 'user-123';
-
-  @override
-  Future<UserModel?> login(String email, String password) async {
-    _isLoggedIn = true;
-    _token = 'fake-jwt-token';
-    return UserModel(id: 'user-123', name: 'Test User', email: email);
-  }
-
-  @override
-  Future<void> logout() async {
-    _isLoggedIn = false;
-    _token = null;
-  }
-
-  @override
-  Future register(Map<String, dynamic> data) async => null;
-
-  @override
-  Future verifyOtp(Map<String, dynamic> data) async => null;
-}
-
 void main() {
-  group('MVVM Core & Models Test', () {
+  group('MVVM Core & Static Models Test', () {
     test('BaseViewModel state transitions', () {
       final vm = TestViewModel();
       expect(vm.state, ViewState.idle);
@@ -112,26 +73,48 @@ void main() {
       expect(json['password'], 'password123');
     });
 
-    test('SplashViewModel initialization and authentication check', () async {
-      final repo = _FakeAuthRepository(loggedIn: true, token: 'secret-token');
-      final vm = SplashViewModel(authRepository: repo);
+    test('SplashViewModel static flow', () async {
+      final vm = SplashViewModel();
 
       expect(vm.isReady, false);
-      await vm.init();
-
-      expect(vm.isReady, true);
-      expect(vm.isAuthenticated, true);
-      expect(vm.hasError, false);
-    });
-
-    test('SplashViewModel unauthenticated check', () async {
-      final repo = _FakeAuthRepository(loggedIn: false);
-      final vm = SplashViewModel(authRepository: repo);
-
-      await vm.init();
+      expect(vm.isAuthenticated, false);
+      await vm.init(minDisplayDuration: Duration.zero);
 
       expect(vm.isReady, true);
       expect(vm.isAuthenticated, false);
+      expect(vm.hasError, false);
+    });
+
+    test('SigninViewModel static sign in', () async {
+      final vm = SigninViewModel();
+
+      expect(vm.isRememberMe, true);
+      expect(vm.isPasswordVisible, false);
+
+      vm.toggleRememberMe();
+      expect(vm.isRememberMe, false);
+
+      vm.togglePasswordVisibility();
+      expect(vm.isPasswordVisible, true);
+
+      final result = await vm.signIn();
+      expect(result, true);
+    });
+
+    test('SignupViewModel static sign up', () async {
+      final vm = SignupViewModel();
+
+      expect(vm.isTermsAgreed, true);
+      expect(vm.isPasswordVisible, false);
+
+      vm.toggleTerms();
+      expect(vm.isTermsAgreed, false);
+
+      vm.togglePasswordVisibility();
+      expect(vm.isPasswordVisible, true);
+
+      final result = await vm.signUp();
+      expect(result, true);
     });
   });
 }

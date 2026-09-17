@@ -41,9 +41,45 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(AssetImage(Assets.images.onboarding1.path), context);
-    precacheImage(AssetImage(Assets.images.onboarding2.path), context);
-    precacheImage(AssetImage(Assets.images.onboarding3.path), context);
+    precacheImage(
+      AssetImage(Assets.images.onboarding1.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.onboarding2.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      AssetImage(Assets.images.onboarding3.path),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      ResizeImage(
+        AssetImage(Assets.images.logoWithText.path),
+        width: 350,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      ResizeImage(
+        AssetImage(Assets.images.leftGlow.path),
+        width: 600,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      ResizeImage(
+        AssetImage(Assets.images.rightGlow.path),
+        width: 550,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
   }
 
   @override

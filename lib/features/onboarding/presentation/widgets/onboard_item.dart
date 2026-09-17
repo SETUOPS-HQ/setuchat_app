@@ -23,7 +23,19 @@ class OnboardItem extends StatelessWidget {
               child: Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8.h),
-                  child: Image.asset(model.imagePath, fit: BoxFit.contain),
+                  child: Image.asset(
+                    model.imagePath,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Center(
+                        child: Icon(
+                          Icons.image_outlined,
+                          color: Colors.white24,
+                          size: 64.sp,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

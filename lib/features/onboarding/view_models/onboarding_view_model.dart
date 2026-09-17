@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../core/base/base_view_model.dart';
 import '../../../gen/assets.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 import '../models/onboard_model.dart';
 
 class OnboardingViewModel extends BaseViewModel {
@@ -49,7 +51,7 @@ class OnboardingViewModel extends BaseViewModel {
   }
 
   void onSkip() {
-    // As per user request: apatoto on tap e kisu kora lagbe na
+    NavigationService.navigateToReplacement(Routes.signinScreen);
   }
 
   @override
