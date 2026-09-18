@@ -189,11 +189,7 @@ class _SignupViewContent extends StatelessWidget {
                       ),
                     ),
                     child: viewModel.isTermsAgreed
-                        ? Icon(
-                            Icons.check,
-                            size: 12.sp,
-                            color: Colors.black,
-                          )
+                        ? Icon(Icons.check, size: 12.sp, color: Colors.black)
                         : null,
                   ),
                 ),
@@ -204,7 +200,7 @@ class _SignupViewContent extends StatelessWidget {
                       text: "I agree to the ",
                       style: TextStyle(
                         fontFamily: 'Poppins',
-                        fontSize: 13.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
                         color: Colors.white,
                       ),
@@ -213,11 +209,9 @@ class _SignupViewContent extends StatelessWidget {
                           text: "Terms of services",
                           style: TextStyle(
                             fontFamily: 'Poppins',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
-                            decoration: TextDecoration.underline,
-                            decorationColor: Colors.white,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
@@ -229,11 +223,9 @@ class _SignupViewContent extends StatelessWidget {
                           text: "Privacy policy",
                           style: TextStyle(
                             fontFamily: 'Poppins',
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
-                            decoration: TextDecoration.underline,
-                            decorationColor: Colors.white,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {

@@ -80,6 +80,38 @@ class _SplashScreenState extends State<SplashScreen>
       context,
       onError: (error, stackTrace) {},
     );
+    precacheImage(
+      const ResizeImage(
+        AssetImage('assets/images/reset_pass.png'),
+        width: 500,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      const ResizeImage(
+        AssetImage('assets/images/otp.png'),
+        width: 500,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      ResizeImage(
+        AssetImage(Assets.images.createNewPass.path),
+        width: 500,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
+    precacheImage(
+      ResizeImage(
+        AssetImage(Assets.images.success.path),
+        width: 600,
+      ),
+      context,
+      onError: (error, stackTrace) {},
+    );
   }
 
   @override

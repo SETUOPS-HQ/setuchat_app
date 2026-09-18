@@ -95,28 +95,25 @@ Navigator.of(context).push(...);
 Navigator.pushNamed(context, '/my_route');
 ```
 
-###  ALWAYS DO:
-1. Declare static route names inside `final class Routes` in `lib/helpers/all_routes.dart`:
-   ```dart
-   static const String signinScreen = '/signin_screen';
-   ```
-2. Register the route switch case in `RouteGenerator.generateRoute` with platform awareness:
-   ```dart
-   case Routes.signinScreen:
-     return Platform.isAndroid
-         ? _FadedTransitionRoute(
-             widget: const SigninScreen(),
-             settings: settings,
-           )
-         : CupertinoPageRoute(builder: (context) => const SigninScreen());
-   ```
-3. Navigate exclusively using `NavigationService` from `lib/helpers/navigation_service.dart`:
-   ```dart
-   NavigationService.navigateTo(Routes.homeScreen);
-   NavigationService.navigateToReplacement(Routes.homeScreen);
-   NavigationService.navigateToReplacementUntil(Routes.homeScreen);
-   NavigationService.goBack;
-   ```
+### 🚀 Mandatory Smooth Navigation & Keyboard-Safe Transition Rules (Must Follow On Every Screen Design)
+
+> **STRICT RULE**: Every screen MUST deliver buttery-smooth, 60/120 FPS navigation and instantaneous back responsiveness. The user must NEVER experience a "laggy feel" or transition hesitation.
+
+1. **Snappy Route Transitions with Instant Responsiveness**:
+   - All screen routes registered in `RouteGenerator` use `_FadedTransitionRoute` with snappy durations (200ms forward, 180ms reverse).
+   - **Curves**: Always use `Curves.easeOutQuad` (or `Curves.easeOutCubic`) for **BOTH** forward and reverse transitions.
+   - ❌ **NEVER** use `Curves.easeIn...` on reverse/pop transitions! An `easeIn` reverse curve starts with near-zero velocity, causing an ~80-100ms frozen delay after tapping "Back" before motion begins, creating an unmistakable "laggy feel".
+   - ❌ **NEVER** stack heavy multi-layer nested slide + fade transforms that force multiple offscreen `saveLayer` GPU passes on every frame.
+
+2. **Automatic Keyboard Dismissal Before Navigation**:
+   - `NavigationService` globally dismisses keyboard focus (`FocusManager.instance.primaryFocus?.unfocus()`) on all methods (`navigateTo`, `goBack`, `navigateToReplacement`, `navigateToReplacementUntil`, `popAndReplace`).
+   - In screen handlers (buttons, back arrows), always ensure focus is cleared so the OS soft keyboard never animates concurrently with the route transition, which causes severe viewport layout thrash and dropped frames.
+
+3. **No `autofocus: true` on Entering Screens**:
+   - ❌ **NEVER** set `autofocus: true` on `TextFormField`, `TextField`, or `Pinput` on screens that enter via route navigation. Auto-focusing forces the soft keyboard to launch mid-transition, resizing the screen and ruining transition smoothness.
+
+4. **Precache All Assets in `SplashScreen`**:
+   - Every illustration, 3D badge, and background glow image must be precached in `SplashScreen.didChangeDependencies()` using `ResizeImage(...)` (e.g. `width: 500-600`). This ensures zero decode delays when the screen first renders.
 
 ---
 
@@ -301,6 +298,7 @@ class _SigninViewContent extends StatelessWidget {
 | **Spacing** | Used `UIHelper.verticalSpace` / `horizontalSpace`? (NO `SizedBox`) |  |
 | **Responsiveness** | Applied `.w`, `.h`, `.sp`, `.r` from `flutter_screenutil`? |  |
 | **Navigation** | Used `NavigationService.navigateTo` & `Routes.<screen>`? (NO direct `Navigator`) |  |
+| **Smooth Navigation** | Instant response (180ms/200ms `easeOutQuad`), zero keyboard fighting, no `autofocus` thrash, assets precached in `SplashScreen`? |  |
 | **Typography** | Used `TextFontStyle.headline...`? |  |
 | **Colors** | Used `AppColors.<color>`? (NO raw hex codes in widgets) |  |
 | **Icons** | Used `SvgPicture.asset(Assets.icons.<iconName>)` for SVG vectors? |  |

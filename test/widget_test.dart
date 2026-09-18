@@ -1,5 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:setuchat/core/base/base_view_model.dart';
+import 'package:setuchat/features/auth/create_new_password/view_models/create_new_password_view_model.dart';
+import 'package:setuchat/features/auth/forgot_password/view_models/forgot_password_view_model.dart';
+import 'package:setuchat/features/auth/otp/view_models/otp_view_model.dart';
+import 'package:setuchat/features/auth/password_updated/view_models/password_updated_view_model.dart';
 import 'package:setuchat/features/auth/sign_in/models/login_request.dart';
 import 'package:setuchat/features/auth/sign_in/models/user_model.dart';
 import 'package:setuchat/features/auth/sign_in/view_models/signin_view_model.dart';
@@ -115,6 +121,67 @@ void main() {
 
       final result = await vm.signUp();
       expect(result, true);
+    });
+
+    test('ForgotPasswordViewModel static flow', () async {
+      final vm = ForgotPasswordViewModel();
+      expect(vm.isBusy, false);
+      expect(vm.isValidEmail('test@company.com'), true);
+      expect(vm.isValidEmail(''), false);
+
+      final result = await vm.sendResetCode();
+      expect(result, true);
+    });
+
+    test('OtpViewModel static flow', () async {
+      final vm = OtpViewModel();
+      expect(vm.isBusy, false);
+      expect(vm.isCompleted, false);
+
+      vm.onOtpChanged('12345');
+      expect(vm.isCompleted, false);
+
+      vm.onOtpChanged('123456');
+      expect(vm.isCompleted, true);
+
+      final result = await vm.verifyOtp();
+      expect(result, true);
+    });
+
+    test('CreateNewPasswordViewModel static flow', () async {
+      final vm = CreateNewPasswordViewModel();
+      expect(vm.isBusy, false);
+      expect(vm.isNewPasswordVisible, false);
+      expect(vm.isConfirmPasswordVisible, false);
+
+      vm.toggleNewPasswordVisibility();
+      expect(vm.isNewPasswordVisible, true);
+
+      vm.toggleConfirmPasswordVisibility();
+      expect(vm.isConfirmPasswordVisible, true);
+
+      expect(vm.isValidPassword('123456'), true);
+      expect(vm.isValidPassword('123'), false);
+
+      final result = await vm.setNewPassword();
+      expect(result, true);
+    });
+
+    test('PasswordUpdatedViewModel static flow', () {
+      final vm = PasswordUpdatedViewModel();
+      expect(vm.isBusy, false);
+      expect(vm.hasError, false);
+    });
+
+    testWidgets('reset_pass.svg renders without throwing', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SvgPicture.asset('assets/icons/reset_pass.svg'),
+          ),
+        ),
+      );
+      expect(find.byType(SvgPicture), findsOneWidget);
     });
   });
 }

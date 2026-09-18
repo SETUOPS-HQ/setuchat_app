@@ -80,10 +80,12 @@ class AuthTextField extends StatelessWidget {
                     child: prefixIcon,
                   )
                 : null,
-            prefixIconConstraints: BoxConstraints(
-              minWidth: 44.w,
-              minHeight: 24.h,
-            ),
+            prefixIconConstraints: prefixIcon != null
+                ? BoxConstraints(
+                    minWidth: 44.w,
+                    minHeight: 24.h,
+                  )
+                : null,
             suffixIcon: isPassword
                 ? GestureDetector(
                     onTap: onToggleVisibility,

@@ -103,6 +103,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/a_logo.png
   AssetGenImage get aLogo => const AssetGenImage('assets/images/a_logo.png');
 
+  /// File path: assets/images/create_new_pass.png
+  AssetGenImage get createNewPass =>
+      const AssetGenImage('assets/images/create_new_pass.png');
+
   /// File path: assets/images/left_glow.png
   AssetGenImage get leftGlow =>
       const AssetGenImage('assets/images/left_glow.png');
@@ -131,13 +135,24 @@ class $AssetsImagesGen {
   AssetGenImage get onboarding3 =>
       const AssetGenImage('assets/images/onboarding3.png');
 
+  /// File path: assets/images/otp.png
+  AssetGenImage get otp => const AssetGenImage('assets/images/otp.png');
+
+  /// File path: assets/images/reset_pass.png
+  AssetGenImage get resetPass =>
+      const AssetGenImage('assets/images/reset_pass.png');
+
   /// File path: assets/images/right_glow.png
   AssetGenImage get rightGlow =>
       const AssetGenImage('assets/images/right_glow.png');
 
+  /// File path: assets/images/success.png
+  AssetGenImage get success => const AssetGenImage('assets/images/success.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     aLogo,
+    createNewPass,
     leftGlow,
     logoGlosy,
     logoSetu,
@@ -145,7 +160,10 @@ class $AssetsImagesGen {
     onboarding1,
     onboarding2,
     onboarding3,
+    otp,
+    resetPass,
     rightGlow,
+    success,
   ];
 }
 

@@ -28,17 +28,14 @@ class AuthButton extends StatelessWidget {
     return GestureDetector(
       onTap: isLoading ? null : onTap,
       child: Container(
-        height: height ?? 52.h,
+        height: height ?? 48.h,
         width: width ?? double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
           gradient: const LinearGradient(
-            colors: [
-              AppColors.cDDDDDD,
-              AppColors.c111111,
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            colors: [AppColors.cDDDDDD, AppColors.c111111],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
         ),
         padding: EdgeInsets.all(borderThickness),
@@ -46,12 +43,9 @@ class AuthButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius - borderThickness),
             gradient: const LinearGradient(
-              colors: [
-                AppColors.c3660ED,
-                AppColors.c06DEB7,
-              ],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
+              colors: [AppColors.c3660ED, AppColors.c06DEB7],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
           ),
           child: Center(
