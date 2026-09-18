@@ -209,7 +209,10 @@ class _SigninViewContent extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: () {
-                    // Navigate to Forgot Password when ready
+                    FocusScope.of(context).unfocus();
+                    NavigationService.navigateTo(
+                      Routes.forgotPasswordScreen,
+                    );
                   },
                   child: Text(
                     "Forgot Password",
