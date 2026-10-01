@@ -1,15 +1,19 @@
 // ignore_for_file: unused_element
 
 import 'package:flutter/cupertino.dart';
+import 'package:setuchat/features/ai_agent/presentation/ai_agent_screen.dart';
+import 'package:setuchat/features/ai_agent/presentation/test_simulator_screen.dart';
 import 'package:setuchat/features/auth/create_new_password/presentation/create_new_password_screen.dart';
 import 'package:setuchat/features/auth/forgot_password/presentation/forgot_password_screen.dart';
 import 'package:setuchat/features/auth/otp/presentation/otp_screen.dart';
 import 'package:setuchat/features/auth/password_updated/presentation/password_updated_screen.dart';
 import 'package:setuchat/features/auth/sign_in/presentation/signin_screen.dart';
 import 'package:setuchat/features/auth/sign_up/presentation/signup_screen.dart';
+import 'package:setuchat/features/chat/models/chat_message_model.dart';
+import 'package:setuchat/features/chat/presentation/chat_screen.dart';
 import 'package:setuchat/features/navigation_screen.dart';
+import 'package:setuchat/features/notification/presentation/notification_screen.dart';
 import 'package:setuchat/features/splash/presentation/splash_screen.dart';
-import 'package:setuchat/home_screen.dart';
 import 'package:setuchat/onboarding/onboarding_screen.dart';
 
 final class Routes {
@@ -26,6 +30,10 @@ final class Routes {
   static const String navigationScreen = '/navigation_screen';
   static const String homeScreen = '/home_screen';
   static const String onboardingScreen = '/onboarding_screen';
+  static const String notificationScreen = '/notification_screen';
+  static const String chatScreen = '/chat_screen';
+  static const String aiAgentScreen = '/ai_agent_screen';
+  static const String testSimulatorScreen = '/test_simulator_screen';
 }
 
 final class RouteGenerator {
@@ -42,8 +50,10 @@ final class RouteGenerator {
         );
 
       case Routes.navigationScreen:
+        final initialIndex =
+            settings.arguments is int ? settings.arguments as int : 0;
         return _FadedTransitionRoute(
-          widget: const NavigationScreen(),
+          widget: NavigationScreen(initialIndex: initialIndex),
           settings: settings,
         );
 
@@ -66,8 +76,13 @@ final class RouteGenerator {
         );
 
       case Routes.otpScreen:
-        return _FadedTransitionRoute(
-          widget: const OtpScreen(),
+        final isFromSignUp = settings.arguments is bool
+            ? settings.arguments as bool
+            : (settings.arguments is Map
+                ? (settings.arguments as Map)['isFromSignUp'] == true
+                : false);
+        return CupertinoPageRoute(
+          builder: (context) => OtpScreen(isFromSignUp: isFromSignUp),
           settings: settings,
         );
 
@@ -85,13 +100,40 @@ final class RouteGenerator {
 
       case Routes.homeScreen:
         return _FadedTransitionRoute(
-          widget: const HomeScreen(),
+          widget: const NavigationScreen(initialIndex: 0),
           settings: settings,
         );
 
       case Routes.onboardingScreen:
         return _FadedTransitionRoute(
           widget: const OnboardingScreen(),
+          settings: settings,
+        );
+
+      case Routes.notificationScreen:
+        return CupertinoPageRoute(
+          builder: (context) => const NotificationScreen(),
+          settings: settings,
+        );
+
+      case Routes.chatScreen:
+        final profile = settings.arguments is CustomerChatProfile
+            ? settings.arguments as CustomerChatProfile
+            : null;
+        return CupertinoPageRoute(
+          builder: (context) => ChatScreen(profile: profile),
+          settings: settings,
+        );
+
+      case Routes.aiAgentScreen:
+        return _FadedTransitionRoute(
+          widget: const AiAgentScreen(showBackButton: true),
+          settings: settings,
+        );
+
+      case Routes.testSimulatorScreen:
+        return CupertinoPageRoute(
+          builder: (context) => const TestSimulatorScreen(),
           settings: settings,
         );
 

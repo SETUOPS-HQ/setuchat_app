@@ -5,17 +5,27 @@ import '../../../../core/base/base_view_model.dart';
 class SignupViewModel extends BaseViewModel {
   final TextEditingController companyController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
   bool _isTermsAgreed = true;
 
   bool get isPasswordVisible => _isPasswordVisible;
+  bool get isConfirmPasswordVisible => _isConfirmPasswordVisible;
   bool get isTermsAgreed => _isTermsAgreed;
 
   void togglePasswordVisibility() {
     _isPasswordVisible = !_isPasswordVisible;
+    notifyListeners();
+  }
+
+  void toggleConfirmPasswordVisibility() {
+    _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
     notifyListeners();
   }
 
@@ -43,8 +53,10 @@ class SignupViewModel extends BaseViewModel {
   void dispose() {
     companyController.dispose();
     nameController.dispose();
+    phoneController.dispose();
     emailController.dispose();
     passwordController.dispose();
+    confirmPasswordController.dispose();
     super.dispose();
   }
 }
