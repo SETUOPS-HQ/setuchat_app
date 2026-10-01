@@ -63,8 +63,23 @@ class $AssetsIconsGen {
   /// File path: assets/icons/add_icon_blue.svg
   String get addIconBlue => 'assets/icons/add_icon_blue.svg';
 
+  /// File path: assets/icons/ai_sparkle.svg
+  String get aiSparkle => 'assets/icons/ai_sparkle.svg';
+
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
+
+  /// File path: assets/icons/booking_cal.svg
+  String get bookingCal => 'assets/icons/booking_cal.svg';
+
+  /// File path: assets/icons/calendar_filter.svg
+  String get calendarFilter => 'assets/icons/calendar_filter.svg';
+
+  /// File path: assets/icons/chat_total.svg
+  String get chatTotal => 'assets/icons/chat_total.svg';
+
+  /// File path: assets/icons/clients_group.svg
+  String get clientsGroup => 'assets/icons/clients_group.svg';
 
   /// File path: assets/icons/confirm_pass.svg
   String get confirmPass => 'assets/icons/confirm_pass.svg';
@@ -75,6 +90,33 @@ class $AssetsIconsGen {
   /// File path: assets/icons/eye_open.svg
   String get eyeOpen => 'assets/icons/eye_open.svg';
 
+  /// File path: assets/icons/human_user.svg
+  String get humanUser => 'assets/icons/human_user.svg';
+
+  /// File path: assets/icons/instagram.svg
+  String get instagram => 'assets/icons/instagram.svg';
+
+  /// File path: assets/icons/messenger.svg
+  String get messenger => 'assets/icons/messenger.svg';
+
+  /// File path: assets/icons/nav_ai_agent.svg
+  String get navAiAgent => 'assets/icons/nav_ai_agent.svg';
+
+  /// File path: assets/icons/nav_home.svg
+  String get navHome => 'assets/icons/nav_home.svg';
+
+  /// File path: assets/icons/nav_inbox.svg
+  String get navInbox => 'assets/icons/nav_inbox.svg';
+
+  /// File path: assets/icons/nav_manage.svg
+  String get navManage => 'assets/icons/nav_manage.svg';
+
+  /// File path: assets/icons/nav_settings.svg
+  String get navSettings => 'assets/icons/nav_settings.svg';
+
+  /// File path: assets/icons/notification_bell.svg
+  String get notificationBell => 'assets/icons/notification_bell.svg';
+
   /// File path: assets/icons/reset_pass.svg
   String get resetPass => 'assets/icons/reset_pass.svg';
 
@@ -84,16 +126,38 @@ class $AssetsIconsGen {
   /// File path: assets/icons/verify_email.svg
   String get verifyEmail => 'assets/icons/verify_email.svg';
 
+  /// File path: assets/icons/website.svg
+  String get website => 'assets/icons/website.svg';
+
+  /// File path: assets/icons/whatsapp.svg
+  String get whatsapp => 'assets/icons/whatsapp.svg';
+
   /// List of all assets
   List<String> get values => [
     addIconBlue,
+    aiSparkle,
     arrowLeft,
+    bookingCal,
+    calendarFilter,
+    chatTotal,
+    clientsGroup,
     confirmPass,
     createNewPass,
     eyeOpen,
+    humanUser,
+    instagram,
+    messenger,
+    navAiAgent,
+    navHome,
+    navInbox,
+    navManage,
+    navSettings,
+    notificationBell,
     resetPass,
     setuLogo,
     verifyEmail,
+    website,
+    whatsapp,
   ];
 }
 
@@ -127,6 +191,10 @@ class $AssetsImagesGen {
   AssetGenImage get onboarding1 =>
       const AssetGenImage('assets/images/onboarding1.png');
 
+  /// File path: assets/images/onboarding1original.png
+  AssetGenImage get onboarding1original =>
+      const AssetGenImage('assets/images/onboarding1original.png');
+
   /// File path: assets/images/onboarding2.png
   AssetGenImage get onboarding2 =>
       const AssetGenImage('assets/images/onboarding2.png');
@@ -149,6 +217,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/success.png
   AssetGenImage get success => const AssetGenImage('assets/images/success.png');
 
+  /// File path: assets/images/user.jpg
+  AssetGenImage get user => const AssetGenImage('assets/images/user.jpg');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     aLogo,
@@ -158,12 +229,14 @@ class $AssetsImagesGen {
     logoSetu,
     logoWithText,
     onboarding1,
+    onboarding1original,
     onboarding2,
     onboarding3,
     otp,
     resetPass,
     rightGlow,
     success,
+    user,
   ];
 }
 

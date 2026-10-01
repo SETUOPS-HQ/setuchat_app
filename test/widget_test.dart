@@ -112,12 +112,16 @@ void main() {
 
       expect(vm.isTermsAgreed, true);
       expect(vm.isPasswordVisible, false);
+      expect(vm.isConfirmPasswordVisible, false);
 
       vm.toggleTerms();
       expect(vm.isTermsAgreed, false);
 
       vm.togglePasswordVisibility();
       expect(vm.isPasswordVisible, true);
+
+      vm.toggleConfirmPasswordVisibility();
+      expect(vm.isConfirmPasswordVisible, true);
 
       final result = await vm.signUp();
       expect(result, true);

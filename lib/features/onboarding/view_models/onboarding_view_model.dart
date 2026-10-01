@@ -14,7 +14,7 @@ class OnboardingViewModel extends BaseViewModel {
 
   final List<OnboardModel> items = [
     OnboardModel(
-      imagePath: Assets.images.onboarding1.path,
+      imagePath: Assets.images.onboarding1original.path,
       titleLine1: 'All Conversations',
       titleLine2: 'One Inbox',
       subtitle:
@@ -30,7 +30,7 @@ class OnboardingViewModel extends BaseViewModel {
     OnboardModel(
       imagePath: Assets.images.onboarding3.path,
       titleLine1: 'Orders & Growth',
-      titleLine2: 'Mede Simple',
+      titleLine2: 'Made Simple',
       subtitle:
           'WhatsApp, Messenger, Instagram\nDM every message flows into a\nsingle, unified inbox.',
     ),

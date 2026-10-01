@@ -79,7 +79,7 @@ class _SignupViewContent extends StatelessWidget {
             ),
             UIHelper.verticalSpace(4.h),
             Text(
-              "Start replying faster, answering questions automatically,\nand closing more sales.",
+              "Start replying faster, answering questions automatically, and closing more sales.",
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 13.5.sp,
@@ -119,7 +119,22 @@ class _SignupViewContent extends StatelessWidget {
 
             UIHelper.verticalSpace(16.h),
 
-            // 3. Work Email Field
+            // 3. Phone Number Field
+            AuthTextField(
+              label: "Phone Number",
+              hintText: "e.g +880 1712 345678",
+              controller: viewModel.phoneController,
+              keyboardType: TextInputType.phone,
+              prefixIcon: Icon(
+                Icons.phone_outlined,
+                color: AppColors.c7C90A2,
+                size: 20.sp,
+              ),
+            ),
+
+            UIHelper.verticalSpace(16.h),
+
+            // 4. Work Email Field
             AuthTextField(
               label: "Work Email",
               hintText: "name@company.com",
@@ -134,7 +149,7 @@ class _SignupViewContent extends StatelessWidget {
 
             UIHelper.verticalSpace(16.h),
 
-            // 4. Password Field
+            // 5. Password Field
             AuthTextField(
               label: "Password",
               hintText: "••••••••••••",
@@ -142,6 +157,23 @@ class _SignupViewContent extends StatelessWidget {
               isPassword: true,
               isObscure: !viewModel.isPasswordVisible,
               onToggleVisibility: viewModel.togglePasswordVisibility,
+              prefixIcon: Icon(
+                Icons.lock_outline_rounded,
+                color: AppColors.c7C90A2,
+                size: 20.sp,
+              ),
+            ),
+
+            UIHelper.verticalSpace(16.h),
+
+            // 6. Confirm Password Field
+            AuthTextField(
+              label: "Confirm Password",
+              hintText: "••••••••••••",
+              controller: viewModel.confirmPasswordController,
+              isPassword: true,
+              isObscure: !viewModel.isConfirmPasswordVisible,
+              onToggleVisibility: viewModel.toggleConfirmPasswordVisibility,
               textInputAction: TextInputAction.done,
               prefixIcon: Icon(
                 Icons.lock_outline_rounded,
@@ -159,7 +191,10 @@ class _SignupViewContent extends StatelessWidget {
               onTap: () async {
                 final success = await viewModel.signUp();
                 if (success) {
-                  NavigationService.navigateToReplacement(Routes.homeScreen);
+                  NavigationService.navigateToWithObject(
+                    Routes.otpScreen,
+                    true,
+                  );
                 }
               },
             ),

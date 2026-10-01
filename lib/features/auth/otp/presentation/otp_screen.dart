@@ -15,19 +15,23 @@ import '../../widgets/auth_button.dart';
 import '../view_models/otp_view_model.dart';
 
 class OtpScreen extends StatelessWidget {
-  const OtpScreen({super.key});
+  final bool isFromSignUp;
+
+  const OtpScreen({super.key, this.isFromSignUp = false});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<OtpViewModel>(
       create: (_) => locator<OtpViewModel>(),
-      child: const _OtpViewContent(),
+      child: _OtpViewContent(isFromSignUp: isFromSignUp),
     );
   }
 }
 
 class _OtpViewContent extends StatelessWidget {
-  const _OtpViewContent();
+  final bool isFromSignUp;
+
+  const _OtpViewContent({this.isFromSignUp = false});
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +139,9 @@ class _OtpViewContent extends StatelessWidget {
 
             // Subtitle
             Text(
-              "Enter 6-digit password reset code.",
+              isFromSignUp
+                  ? "Enter 6-digit verification code to complete sign up."
+                  : "Enter 6-digit password reset code.",
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 13.5.sp,
@@ -225,7 +231,15 @@ class _OtpViewContent extends StatelessWidget {
                 FocusScope.of(context).unfocus();
                 final success = await viewModel.verifyOtp();
                 if (success) {
-                  NavigationService.navigateTo(Routes.createNewPasswordScreen);
+                  if (isFromSignUp) {
+                    NavigationService.navigateToReplacement(
+                      Routes.signinScreen,
+                    );
+                  } else {
+                    NavigationService.navigateTo(
+                      Routes.createNewPasswordScreen,
+                    );
+                  }
                 }
               },
             ),
