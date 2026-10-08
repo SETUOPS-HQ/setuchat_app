@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:auto_animated/auto_animated.dart';
 
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,15 +29,20 @@ void main() async {
 
   DioSingleton.instance.create();
   try {
+    bool isSimulator = false;
     if (Platform.isIOS) {
-      if (Platform.environment.containsKey('SIMULATOR_DEVICE_NAME')) {
-        log('Running on an iOS simulator. Skipping high refresh rate setting.');
-        return;
-      }
+      isSimulator = Platform.environment.containsKey('SIMULATOR_DEVICE_NAME');
+    } else if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      isSimulator = !androidInfo.isPhysicalDevice;
     }
 
-    await FlutterDisplayMode.setHighRefreshRate();
-    log('High refresh rate mode set successfully.');
+    if (isSimulator) {
+      log('Running on a simulator/emulator. Skipping high refresh rate setting.');
+    } else {
+      await FlutterDisplayMode.setHighRefreshRate();
+      log('High refresh rate mode set successfully.');
+    }
   } catch (e) {
     log('Error setting high refresh rate: $e');
   }
@@ -97,6 +104,15 @@ class UtillScreenMobile extends StatelessWidget {
               cursorColor: AppColors.allPrimaryColor,
             ),
             scaffoldBackgroundColor: AppColors.scaffoldColor,
+            pageTransitionsTheme: const PageTransitionsTheme(
+              builders: {
+                TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+                TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+              },
+            ),
           ),
           builder: (context, widget) {
             return MediaQuery(data: MediaQuery.of(context), child: widget!);

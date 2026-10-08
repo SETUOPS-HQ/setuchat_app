@@ -11,6 +11,11 @@ import '../features/ai_agent/view_models/ai_agent_view_model.dart';
 import '../features/chat/view_models/chat_view_model.dart';
 import '../features/home/view_models/home_view_model.dart';
 import '../features/inbox/view_models/inbox_view_model.dart';
+import '../features/manage/customers/view_models/customers_view_model.dart';
+import '../features/manage/orders/view_models/orders_view_model.dart';
+import '../features/manage/products/view_models/products_view_model.dart';
+import '../features/manage/saved_replies/view_models/saved_replies_view_model.dart';
+import '../features/manage/view_models/manage_view_model.dart';
 import '../features/notification/view_models/notification_view_model.dart';
 import '../features/onboarding/view_models/onboarding_view_model.dart';
 import '../features/splash/view_models/splash_view_model.dart';
@@ -61,5 +66,20 @@ void diSetUp() {
   );
   locator.registerFactory<AiAgentViewModel>(
     () => AiAgentViewModel(),
+  );
+  locator.registerFactory<ManageViewModel>(
+    () => ManageViewModel(),
+  );
+  locator.registerFactory<OrdersViewModel>(
+    () => OrdersViewModel(),
+  );
+  locator.registerFactory<ProductsViewModel>(
+    () => ProductsViewModel(),
+  );
+  locator.registerFactory<CustomersViewModel>(
+    () => CustomersViewModel(),
+  );
+  locator.registerFactory<SavedRepliesViewModel>(
+    () => SavedRepliesViewModel(),
   );
 }

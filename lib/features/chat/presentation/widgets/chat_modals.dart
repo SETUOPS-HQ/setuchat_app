@@ -212,28 +212,41 @@ class ChatModals {
             mainAxisSize: MainAxisSize.min,
             children: viewModel.availableAgents.map((agent) {
               final isAssigned = viewModel.assignedAgent == agent;
-              return ListTile(
-                onTap: () {
-                  viewModel.assignAgent(agent);
-                  Navigator.pop(ctx);
-                },
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  Icons.account_circle_outlined,
-                  color: isAssigned ? const Color(0xFF00E5FF) : Colors.white70,
-                ),
-                title: Text(
-                  agent,
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 12.5.sp,
-                    color: isAssigned ? const Color(0xFF00E5FF) : Colors.white,
-                    fontWeight: isAssigned ? FontWeight.w600 : FontWeight.w400,
+              return Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8.r),
+                  onTap: () {
+                    viewModel.assignAgent(agent);
+                    Navigator.pop(ctx);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.account_circle_outlined,
+                          color: isAssigned ? const Color(0xFF00E5FF) : Colors.white70,
+                          size: 22.sp,
+                        ),
+                        UIHelper.horizontalSpace(10.w),
+                        Expanded(
+                          child: Text(
+                            agent,
+                            style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 12.5.sp,
+                              color: isAssigned ? const Color(0xFF00E5FF) : Colors.white,
+                              fontWeight: isAssigned ? FontWeight.w600 : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                        if (isAssigned)
+                          Icon(Icons.check_circle_rounded, color: const Color(0xFF00E5FF), size: 18.sp),
+                      ],
+                    ),
                   ),
                 ),
-                trailing: isAssigned
-                    ? const Icon(Icons.check_circle_rounded, color: Color(0xFF00E5FF))
-                    : null,
               );
             }).toList(),
           ),
@@ -464,25 +477,28 @@ class ChatModals {
                   ),
                 ),
                 UIHelper.verticalSpace(14.h),
-                ListTile(
-                  leading: const Icon(Icons.photo_library_outlined, color: Color(0xFF00E5FF)),
-                  title: const Text('Photo & Video Library', style: TextStyle(color: Colors.white)),
+                _buildAttachmentOption(
+                  icon: Icons.photo_library_outlined,
+                  iconColor: const Color(0xFF00E5FF),
+                  title: 'Photo & Video Library',
                   onTap: () {
                     Navigator.pop(ctx);
                     viewModel.sendMessage('📷 [Attached Photo: document_scan.jpg]');
                   },
                 ),
-                ListTile(
-                  leading: const Icon(Icons.camera_alt_outlined, color: Color(0xFF00E676)),
-                  title: const Text('Take Photo', style: TextStyle(color: Colors.white)),
+                _buildAttachmentOption(
+                  icon: Icons.camera_alt_outlined,
+                  iconColor: const Color(0xFF00E676),
+                  title: 'Take Photo',
                   onTap: () {
                     Navigator.pop(ctx);
                     viewModel.sendMessage('📷 [Attached Photo: camera_capture.jpg]');
                   },
                 ),
-                ListTile(
-                  leading: const Icon(Icons.description_outlined, color: Color(0xFFFFB300)),
-                  title: const Text('Upload Document / PDF', style: TextStyle(color: Colors.white)),
+                _buildAttachmentOption(
+                  icon: Icons.description_outlined,
+                  iconColor: const Color(0xFFFFB300),
+                  title: 'Upload Document / PDF',
                   onTap: () {
                     Navigator.pop(ctx);
                     viewModel.sendMessage('📄 [Attached Document: quotation_specs.pdf]');
@@ -493,6 +509,41 @@ class ChatModals {
           ),
         );
       },
+    );
+  }
+
+  static Widget _buildAttachmentOption({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10.r),
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
+          child: Row(
+            children: [
+              Icon(icon, color: iconColor, size: 24.sp),
+              UIHelper.horizontalSpace(14.w),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 14.sp,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

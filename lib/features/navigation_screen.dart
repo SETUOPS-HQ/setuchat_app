@@ -7,6 +7,7 @@ import '../helpers/ui_helpers.dart';
 import '../home_screen.dart';
 import 'ai_agent/presentation/ai_agent_screen.dart';
 import 'inbox/presentation/inbox_screen.dart';
+import 'manage/presentation/manage_screen.dart';
 
 class NavigationScreen extends StatefulWidget {
   final int initialIndex;
@@ -29,7 +30,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
       const HomeScreen(),
       const AiAgentScreen(),
       const InboxScreen(),
-      const _NavPlaceholderScreen(title: 'Manage'),
+      const ManageScreen(),
       const _NavPlaceholderScreen(title: 'Settings'),
     ];
   }
