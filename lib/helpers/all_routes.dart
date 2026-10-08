@@ -11,6 +11,12 @@ import 'package:setuchat/features/auth/sign_in/presentation/signin_screen.dart';
 import 'package:setuchat/features/auth/sign_up/presentation/signup_screen.dart';
 import 'package:setuchat/features/chat/models/chat_message_model.dart';
 import 'package:setuchat/features/chat/presentation/chat_screen.dart';
+import 'package:setuchat/features/manage/customers/models/customer_model.dart';
+import 'package:setuchat/features/manage/customers/presentation/customer_profile_screen.dart';
+import 'package:setuchat/features/manage/customers/presentation/customers_screen.dart';
+import 'package:setuchat/features/manage/orders/presentation/orders_screen.dart';
+import 'package:setuchat/features/manage/products/presentation/products_screen.dart';
+import 'package:setuchat/features/manage/saved_replies/presentation/saved_replies_screen.dart';
 import 'package:setuchat/features/navigation_screen.dart';
 import 'package:setuchat/features/notification/presentation/notification_screen.dart';
 import 'package:setuchat/features/splash/presentation/splash_screen.dart';
@@ -34,6 +40,12 @@ final class Routes {
   static const String chatScreen = '/chat_screen';
   static const String aiAgentScreen = '/ai_agent_screen';
   static const String testSimulatorScreen = '/test_simulator_screen';
+  static const String ordersScreen = '/orders_screen';
+  static const String productsScreen = '/products_screen';
+  static const String customersScreen = '/customers_screen';
+  static const String customerProfileScreen = '/customer_profile_screen';
+  static const String savedRepliesScreen = '/saved_replies_screen';
+  static const String inboxScreen = '/inbox_screen';
 }
 
 final class RouteGenerator {
@@ -137,6 +149,43 @@ final class RouteGenerator {
           settings: settings,
         );
 
+      case Routes.ordersScreen:
+        return SmoothSlidePageRoute(
+          child: const OrdersScreen(),
+          settings: settings,
+        );
+
+      case Routes.productsScreen:
+        return SmoothSlidePageRoute(
+          child: const ProductsScreen(),
+          settings: settings,
+        );
+
+      case Routes.customersScreen:
+        return SmoothSlidePageRoute(
+          child: const CustomersScreen(),
+          settings: settings,
+        );
+
+      case Routes.customerProfileScreen:
+        final customer = settings.arguments as CustomerModel?;
+        return SmoothSlidePageRoute(
+          child: CustomerProfileScreen(customer: customer),
+          settings: settings,
+        );
+
+      case Routes.savedRepliesScreen:
+        return SmoothSlidePageRoute(
+          child: const SavedRepliesScreen(),
+          settings: settings,
+        );
+
+      case Routes.inboxScreen:
+        return _FadedTransitionRoute(
+          widget: const NavigationScreen(initialIndex: 2),
+          settings: settings,
+        );
+
       default:
         return null;
     }
@@ -188,6 +237,60 @@ class _FadedTransitionRoute extends PageRouteBuilder {
               );
             },
       );
+}
+
+class SmoothSlidePageRoute<T> extends PageRouteBuilder<T> {
+  final Widget child;
+
+  SmoothSlidePageRoute({
+    required this.child,
+    super.settings,
+    Duration duration = const Duration(milliseconds: 260),
+    Duration reverseDuration = const Duration(milliseconds: 240),
+  }) : super(
+          transitionDuration: duration,
+          reverseTransitionDuration: reverseDuration,
+          pageBuilder: (context, animation, secondaryAnimation) => child,
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            final curvedIn = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOutCubic,
+              reverseCurve: Curves.easeInCubic,
+            );
+
+            final slideIn = Tween<Offset>(
+              begin: const Offset(1.0, 0.0),
+              end: Offset.zero,
+            ).animate(curvedIn);
+
+            final fadeIn = Tween<double>(
+              begin: 0.90,
+              end: 1.0,
+            ).animate(curvedIn);
+
+            final secondaryCurved = CurvedAnimation(
+              parent: secondaryAnimation,
+              curve: Curves.easeOutCubic,
+              reverseCurve: Curves.easeInCubic,
+            );
+
+            final secondarySlide = Tween<Offset>(
+              begin: Offset.zero,
+              end: const Offset(-0.20, 0.0),
+            ).animate(secondaryCurved);
+
+            return SlideTransition(
+              position: secondarySlide,
+              child: SlideTransition(
+                position: slideIn,
+                child: FadeTransition(
+                  opacity: fadeIn,
+                  child: child,
+                ),
+              ),
+            );
+          },
+        );
 }
 
 class ScreenTitle extends StatelessWidget {
