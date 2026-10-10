@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:setuchat/features/settings/account_settings/presentation/widgets/account_gradient_button.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
 import '../../models/ecommerce_models.dart';
 
@@ -23,7 +24,8 @@ class ConnectStoreModal extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => ConnectStoreModal(platform: platform, onConnect: onConnect),
+      builder: (_) =>
+          ConnectStoreModal(platform: platform, onConnect: onConnect),
     );
   }
 
@@ -124,14 +126,22 @@ class _ConnectStoreModalState extends State<ConnectStoreModal> {
               ),
             ),
             UIHelper.verticalSpace(16.h),
-            Text(
-              _getTitle(),
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
+            Row(
+              children: [
+                _buildModalPlatformIcon(widget.platform),
+                UIHelper.horizontalSpace(10.w),
+                Expanded(
+                  child: Text(
+                    _getTitle(),
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
             ),
             UIHelper.verticalSpace(6.h),
             Text(
@@ -236,10 +246,7 @@ class _ConnectStoreModalState extends State<ConnectStoreModal> {
         ),
         filled: true,
         fillColor: const Color(0xFF03070E),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 14.w,
-          vertical: 11.h,
-        ),
+        contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
           borderSide: const BorderSide(color: Color(0xFF162D46)),
@@ -253,6 +260,72 @@ class _ConnectStoreModalState extends State<ConnectStoreModal> {
           borderSide: const BorderSide(color: Color(0xFF00C7F2)),
         ),
       ),
+    );
+  }
+
+  Widget _buildModalPlatformIcon(EcommercePlatform platform) {
+    Widget child;
+    Color borderColor;
+    Color bgColor;
+
+    switch (platform) {
+      case EcommercePlatform.shopify:
+        bgColor = const Color(0xFF95BF47).withValues(alpha: 0.12);
+        borderColor = const Color(0xFF95BF47).withValues(alpha: 0.25);
+        child = ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.shopify.image(
+            width: 22.r,
+            height: 22.r,
+            fit: BoxFit.contain,
+          ),
+        );
+        break;
+      case EcommercePlatform.woocommerce:
+        bgColor = const Color(0xFFA855F7).withValues(alpha: 0.12);
+        borderColor = const Color(0xFFA855F7).withValues(alpha: 0.25);
+        child = ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.wocommarce.image(
+            width: 22.r,
+            height: 22.r,
+            fit: BoxFit.contain,
+          ),
+        );
+        break;
+      case EcommercePlatform.daraz:
+        bgColor = const Color(0xFFFF6A00).withValues(alpha: 0.12);
+        borderColor = const Color(0xFFFF6A00).withValues(alpha: 0.25);
+        child = ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.daraz.image(
+            width: 22.r,
+            height: 22.r,
+            fit: BoxFit.contain,
+          ),
+        );
+        break;
+      case EcommercePlatform.customApi:
+        bgColor = const Color(0xFF00C7F2).withValues(alpha: 0.12);
+        borderColor = const Color(0xFF00C7F2).withValues(alpha: 0.25);
+        child = Icon(
+          Icons.storage_rounded,
+          color: const Color(0xFF00C7F2),
+          size: 18.sp,
+        );
+        break;
+    }
+
+    return Container(
+      width: 34.r,
+      height: 34.r,
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(9.r),
+        border: Border.all(color: borderColor, width: 0.8),
+      ),
+      alignment: Alignment.center,
+      child: child,
     );
   }
 }

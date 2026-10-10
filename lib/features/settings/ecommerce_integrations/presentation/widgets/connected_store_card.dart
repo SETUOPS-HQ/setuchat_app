@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
 import '../../models/ecommerce_models.dart';
 
@@ -25,10 +26,7 @@ class ConnectedStoreCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF081422),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: const Color(0xFF14273E),
-          width: 0.8,
-        ),
+        border: Border.all(color: const Color(0xFF14273E), width: 0.8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.2),
@@ -48,19 +46,19 @@ class ConnectedStoreCard extends StatelessWidget {
                 width: 40.r,
                 height: 40.r,
                 decoration: BoxDecoration(
-                  color: _getPlatformColor(store.platform).withValues(alpha: 0.12),
+                  color: _getPlatformColor(
+                    store.platform,
+                  ).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
-                    color: _getPlatformColor(store.platform).withValues(alpha: 0.25),
+                    color: _getPlatformColor(
+                      store.platform,
+                    ).withValues(alpha: 0.25),
                     width: 0.8,
                   ),
                 ),
                 alignment: Alignment.center,
-                child: Icon(
-                  Icons.storefront_outlined,
-                  color: _getPlatformColor(store.platform),
-                  size: 20.sp,
-                ),
+                child: _buildStoreLogo(store.platform),
               ),
               UIHelper.horizontalSpace(12.w),
               Expanded(
@@ -110,10 +108,14 @@ class ConnectedStoreCard extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF00E5A3).withValues(alpha: 0.12),
+                              color: const Color(
+                                0xFF00E5A3,
+                              ).withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(20.r),
                               border: Border.all(
-                                color: const Color(0xFF00E5A3).withValues(alpha: 0.3),
+                                color: const Color(
+                                  0xFF00E5A3,
+                                ).withValues(alpha: 0.3),
                                 width: 0.8,
                               ),
                             ),
@@ -173,7 +175,10 @@ class ConnectedStoreCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFF05111E),
                   borderRadius: BorderRadius.circular(6.r),
-                  border: Border.all(color: const Color(0xFF14273E), width: 0.6),
+                  border: Border.all(
+                    color: const Color(0xFF14273E),
+                    width: 0.6,
+                  ),
                 ),
                 child: Text(
                   '${store.productsCount} products',
@@ -281,7 +286,9 @@ class ConnectedStoreCard extends StatelessWidget {
                         color: const Color(0xFFFF5252).withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(8.r),
                         border: Border.all(
-                          color: const Color(0xFFFF5252).withValues(alpha: 0.25),
+                          color: const Color(
+                            0xFFFF5252,
+                          ).withValues(alpha: 0.25),
                           width: 0.8,
                         ),
                       ),
@@ -324,6 +331,44 @@ class ConnectedStoreCard extends StatelessWidget {
         return const Color(0xFFFF6A00);
       case EcommercePlatform.customApi:
         return const Color(0xFF00C7F2);
+    }
+  }
+
+  Widget _buildStoreLogo(EcommercePlatform platform) {
+    switch (platform) {
+      case EcommercePlatform.shopify:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.shopify.image(
+            width: 26.r,
+            height: 26.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case EcommercePlatform.woocommerce:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.wocommarce.image(
+            width: 26.r,
+            height: 26.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case EcommercePlatform.daraz:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.daraz.image(
+            width: 26.r,
+            height: 26.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case EcommercePlatform.customApi:
+        return Icon(
+          Icons.storage_rounded,
+          color: const Color(0xFF00C7F2),
+          size: 20.sp,
+        );
     }
   }
 }

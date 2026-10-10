@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:setuchat/features/settings/courier_integrations/models/courier_models.dart';
 import 'package:setuchat/features/settings/courier_integrations/view_models/courier_integrations_view_model.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/gen/colors.gen.dart';
 import 'package:setuchat/helpers/di.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
@@ -218,10 +219,13 @@ class _CourierIntegrationsContent extends StatelessWidget {
                       isConfigured: viewModel.isSteadfastConfigured,
                       isTesting: viewModel.isTesting(CourierProvider.steadfast),
                       brandColor: const Color(0xFF00C7E5),
-                      brandIcon: Icon(
-                        Icons.filter_alt_rounded,
-                        color: const Color(0xFF00C7E5),
-                        size: 22.sp,
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.srteadfast.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       onConfigure: () => _openConfigModal(
                         context,
@@ -250,10 +254,13 @@ class _CourierIntegrationsContent extends StatelessWidget {
                       isConfigured: viewModel.isPathaoConfigured,
                       isTesting: viewModel.isTesting(CourierProvider.pathao),
                       brandColor: const Color(0xFFE51A24),
-                      brandIcon: Icon(
-                        Icons.delivery_dining_rounded,
-                        color: const Color(0xFFE51A24),
-                        size: 22.sp,
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.pathaoCourier.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       onConfigure: () => _openConfigModal(
                         context,
@@ -282,23 +289,12 @@ class _CourierIntegrationsContent extends StatelessWidget {
                       isConfigured: viewModel.isRedxConfigured,
                       isTesting: viewModel.isTesting(CourierProvider.redx),
                       brandColor: const Color(0xFFEF4444),
-                      brandIcon: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 4.w,
-                          vertical: 2.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(4.r),
-                        ),
-                        child: Text(
-                          'REDX',
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 9.sp,
-                            fontWeight: FontWeight.w900,
-                            color: const Color(0xFFEF4444),
-                          ),
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.redx.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
                         ),
                       ),
                       onConfigure: () => _openConfigModal(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
 import '../../models/courier_models.dart';
 
@@ -29,10 +30,7 @@ class ActiveCourierCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF081422),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: const Color(0xFF14273E),
-          width: 0.8,
-        ),
+        border: Border.all(color: const Color(0xFF14273E), width: 0.8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.2),
@@ -52,24 +50,15 @@ class ActiveCourierCard extends StatelessWidget {
                 width: 40.r,
                 height: 40.r,
                 decoration: BoxDecoration(
-                  color: Colors.black,
+                  color: const Color(0xFF0C1929),
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
-                    color: const Color(0xFFEF4444).withValues(alpha: 0.4),
+                    color: _getCourierBorderColor(provider),
                     width: 0.8,
                   ),
                 ),
                 alignment: Alignment.center,
-                child: Text(
-                  'REDX',
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 9.5.sp,
-                    fontWeight: FontWeight.w900,
-                    color: const Color(0xFFEF4444),
-                    letterSpacing: 0.5,
-                  ),
-                ),
+                child: _buildCourierLogo(provider),
               ),
               UIHelper.horizontalSpace(12.w),
               // Name & Active tag
@@ -100,10 +89,14 @@ class ActiveCourierCard extends StatelessWidget {
                             vertical: 2.h,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF00E5A3).withValues(alpha: 0.12),
+                            color: const Color(
+                              0xFF00E5A3,
+                            ).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(10.r),
                             border: Border.all(
-                              color: const Color(0xFF00E5A3).withValues(alpha: 0.3),
+                              color: const Color(
+                                0xFF00E5A3,
+                              ).withValues(alpha: 0.3),
                               width: 0.6,
                             ),
                           ),
@@ -185,7 +178,10 @@ class ActiveCourierCard extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 7.h,
+                  ),
                 ),
               ),
 
@@ -220,7 +216,9 @@ class ActiveCourierCard extends StatelessWidget {
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFB300).withValues(alpha: 0.08),
+                  backgroundColor: const Color(
+                    0xFFFFB300,
+                  ).withValues(alpha: 0.08),
                   side: BorderSide(
                     color: const Color(0xFFFFB300).withValues(alpha: 0.35),
                     width: 0.8,
@@ -228,7 +226,10 @@ class ActiveCourierCard extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 7.h,
+                  ),
                 ),
               ),
             ],
@@ -236,5 +237,48 @@ class ActiveCourierCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildCourierLogo(CourierProvider provider) {
+    switch (provider) {
+      case CourierProvider.steadfast:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.srteadfast.image(
+            width: 28.r,
+            height: 28.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case CourierProvider.pathao:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.pathaoCourier.image(
+            width: 28.r,
+            height: 28.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case CourierProvider.redx:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.redx.image(
+            width: 30.r,
+            height: 30.r,
+            fit: BoxFit.contain,
+          ),
+        );
+    }
+  }
+
+  Color _getCourierBorderColor(CourierProvider provider) {
+    switch (provider) {
+      case CourierProvider.steadfast:
+        return const Color(0xFF00C7E5).withValues(alpha: 0.4);
+      case CourierProvider.pathao:
+        return const Color(0xFFE51A24).withValues(alpha: 0.4);
+      case CourierProvider.redx:
+        return const Color(0xFFEF4444).withValues(alpha: 0.4);
+    }
   }
 }

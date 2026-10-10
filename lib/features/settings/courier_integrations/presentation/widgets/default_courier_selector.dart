@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
 import '../../models/courier_models.dart';
 
@@ -57,9 +58,7 @@ class DefaultCourierSelector extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0xFF0C243B)
-              : const Color(0xFF081422),
+          color: isSelected ? const Color(0xFF0C243B) : const Color(0xFF081422),
           borderRadius: BorderRadius.circular(14.r),
           border: Border.all(
             color: isSelected
@@ -131,37 +130,34 @@ class DefaultCourierSelector extends StatelessWidget {
   }
 
   Widget _buildSteadfastEmblem() {
-    return Icon(
-      Icons.filter_alt_rounded,
-      color: const Color(0xFF00C7E5),
-      size: 18.sp,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(5.r),
+      child: Assets.images.srteadfast.image(
+        width: 22.r,
+        height: 22.r,
+        fit: BoxFit.contain,
+      ),
     );
   }
 
   Widget _buildPathaoEmblem() {
-    return Icon(
-      Icons.delivery_dining_rounded,
-      color: const Color(0xFFE51A24),
-      size: 18.sp,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(5.r),
+      child: Assets.images.pathaoCourier.image(
+        width: 22.r,
+        height: 22.r,
+        fit: BoxFit.contain,
+      ),
     );
   }
 
   Widget _buildRedxEmblem() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(4.r),
-      ),
-      child: Text(
-        'REDX',
-        style: TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: 8.5.sp,
-          fontWeight: FontWeight.w900,
-          color: const Color(0xFFEF4444),
-          letterSpacing: 0.5,
-        ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(5.r),
+      child: Assets.images.redx.image(
+        width: 24.r,
+        height: 24.r,
+        fit: BoxFit.contain,
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:setuchat/features/settings/account_settings/presentation/widgets/account_gradient_button.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
 import '../../models/courier_models.dart';
 
@@ -116,14 +117,22 @@ class _CourierConfigModalState extends State<CourierConfigModal> {
               ),
             ),
             UIHelper.verticalSpace(16.h),
-            Text(
-              _getTitle(),
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
+            Row(
+              children: [
+                _buildModalCourierIcon(widget.provider),
+                UIHelper.horizontalSpace(10.w),
+                Expanded(
+                  child: Text(
+                    _getTitle(),
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
             ),
             UIHelper.verticalSpace(6.h),
             Text(
@@ -206,10 +215,7 @@ class _CourierConfigModalState extends State<CourierConfigModal> {
         ),
         filled: true,
         fillColor: const Color(0xFF03070E),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 14.w,
-          vertical: 11.h,
-        ),
+        contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
           borderSide: const BorderSide(color: Color(0xFF162D46)),
@@ -224,5 +230,37 @@ class _CourierConfigModalState extends State<CourierConfigModal> {
         ),
       ),
     );
+  }
+
+  Widget _buildModalCourierIcon(CourierProvider provider) {
+    switch (provider) {
+      case CourierProvider.steadfast:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.srteadfast.image(
+            width: 26.r,
+            height: 26.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case CourierProvider.pathao:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.pathaoCourier.image(
+            width: 26.r,
+            height: 26.r,
+            fit: BoxFit.contain,
+          ),
+        );
+      case CourierProvider.redx:
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(6.r),
+          child: Assets.images.redx.image(
+            width: 28.r,
+            height: 28.r,
+            fit: BoxFit.contain,
+          ),
+        );
+    }
   }
 }
