@@ -66,6 +66,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ai_sparkle.svg
   String get aiSparkle => 'assets/icons/ai_sparkle.svg';
 
+  /// File path: assets/icons/app_icon.png
+  AssetGenImage get appIcon => const AssetGenImage('assets/icons/app_icon.png');
+
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
 
@@ -86,6 +89,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/create_new_pass.svg
   String get createNewPass => 'assets/icons/create_new_pass.svg';
+
+  /// File path: assets/icons/daraz.svg
+  String get daraz => 'assets/icons/daraz.svg';
 
   /// File path: assets/icons/eye_open.svg
   String get eyeOpen => 'assets/icons/eye_open.svg';
@@ -117,11 +123,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/notification_bell.svg
   String get notificationBell => 'assets/icons/notification_bell.svg';
 
+  /// File path: assets/icons/pathao-seeklogo.svg
+  String get pathaoSeeklogo => 'assets/icons/pathao-seeklogo.svg';
+
   /// File path: assets/icons/reset_pass.svg
   String get resetPass => 'assets/icons/reset_pass.svg';
 
   /// File path: assets/icons/setu_logo.svg
   String get setuLogo => 'assets/icons/setu_logo.svg';
+
+  /// File path: assets/icons/shopify-icon.svg
+  String get shopifyIcon => 'assets/icons/shopify-icon.svg';
 
   /// File path: assets/icons/verify_email.svg
   String get verifyEmail => 'assets/icons/verify_email.svg';
@@ -132,10 +144,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/whatsapp.svg
   String get whatsapp => 'assets/icons/whatsapp.svg';
 
+  /// File path: assets/icons/woocommerce-icon.svg
+  String get woocommerceIcon => 'assets/icons/woocommerce-icon.svg';
+
   /// List of all assets
-  List<String> get values => [
+  List<dynamic> get values => [
     addIconBlue,
     aiSparkle,
+    appIcon,
     arrowLeft,
     bookingCal,
     calendarFilter,
@@ -143,6 +159,7 @@ class $AssetsIconsGen {
     clientsGroup,
     confirmPass,
     createNewPass,
+    daraz,
     eyeOpen,
     humanUser,
     instagram,
@@ -153,16 +170,22 @@ class $AssetsIconsGen {
     navManage,
     navSettings,
     notificationBell,
+    pathaoSeeklogo,
     resetPass,
     setuLogo,
+    shopifyIcon,
     verifyEmail,
     website,
     whatsapp,
+    woocommerceIcon,
   ];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/Redx.png
+  AssetGenImage get redx => const AssetGenImage('assets/images/Redx.png');
 
   /// File path: assets/images/a_logo.png
   AssetGenImage get aLogo => const AssetGenImage('assets/images/a_logo.png');
@@ -170,6 +193,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/create_new_pass.png
   AssetGenImage get createNewPass =>
       const AssetGenImage('assets/images/create_new_pass.png');
+
+  /// File path: assets/images/daraz.png
+  AssetGenImage get daraz => const AssetGenImage('assets/images/daraz.png');
 
   /// File path: assets/images/left_glow.png
   AssetGenImage get leftGlow =>
@@ -206,6 +232,13 @@ class $AssetsImagesGen {
   /// File path: assets/images/otp.png
   AssetGenImage get otp => const AssetGenImage('assets/images/otp.png');
 
+  /// File path: assets/images/pathao.png
+  AssetGenImage get pathao => const AssetGenImage('assets/images/pathao.png');
+
+  /// File path: assets/images/pathao_courier.jpg
+  AssetGenImage get pathaoCourier =>
+      const AssetGenImage('assets/images/pathao_courier.jpg');
+
   /// File path: assets/images/reset_pass.png
   AssetGenImage get resetPass =>
       const AssetGenImage('assets/images/reset_pass.png');
@@ -214,16 +247,29 @@ class $AssetsImagesGen {
   AssetGenImage get rightGlow =>
       const AssetGenImage('assets/images/right_glow.png');
 
+  /// File path: assets/images/shopify.png
+  AssetGenImage get shopify => const AssetGenImage('assets/images/shopify.png');
+
+  /// File path: assets/images/srteadfast.png
+  AssetGenImage get srteadfast =>
+      const AssetGenImage('assets/images/srteadfast.png');
+
   /// File path: assets/images/success.png
   AssetGenImage get success => const AssetGenImage('assets/images/success.png');
 
   /// File path: assets/images/user.jpg
   AssetGenImage get user => const AssetGenImage('assets/images/user.jpg');
 
+  /// File path: assets/images/wocommarce.jpg
+  AssetGenImage get wocommarce =>
+      const AssetGenImage('assets/images/wocommarce.jpg');
+
   /// List of all assets
   List<AssetGenImage> get values => [
+    redx,
     aLogo,
     createNewPass,
+    daraz,
     leftGlow,
     logoGlosy,
     logoSetu,
@@ -233,10 +279,15 @@ class $AssetsImagesGen {
     onboarding2,
     onboarding3,
     otp,
+    pathao,
+    pathaoCourier,
     resetPass,
     rightGlow,
+    shopify,
+    srteadfast,
     success,
     user,
+    wocommarce,
   ];
 }
 

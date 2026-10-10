@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:setuchat/features/settings/ecommerce_integrations/models/ecommerce_models.dart';
 import 'package:setuchat/features/settings/ecommerce_integrations/view_models/ecommerce_integrations_view_model.dart';
+import 'package:setuchat/gen/assets.gen.dart';
 import 'package:setuchat/gen/colors.gen.dart';
 import 'package:setuchat/helpers/di.dart';
 import 'package:setuchat/helpers/ui_helpers.dart';
@@ -81,7 +82,10 @@ class _EcommerceIntegrationsContent extends StatelessWidget {
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10.r),
-                    side: const BorderSide(color: Color(0xFFFF5252), width: 0.8),
+                    side: const BorderSide(
+                      color: Color(0xFFFF5252),
+                      width: 0.8,
+                    ),
                   ),
                   duration: const Duration(seconds: 2),
                   content: Text(
@@ -126,11 +130,7 @@ class _EcommerceIntegrationsContent extends StatelessWidget {
       context,
       platform: platform,
       onConnect: ({required String name, required String url}) {
-        viewModel.addStore(
-          name: name,
-          platform: platform,
-          storeUrl: url,
-        );
+        viewModel.addStore(name: name, platform: platform, storeUrl: url);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: const Color(0xFF0C243B),
@@ -220,10 +220,13 @@ class _EcommerceIntegrationsContent extends StatelessWidget {
                           'Connect via Shopify Admin API Access Token to import catalog and variant stock.',
                       buttonLabel: 'Connect Shopify',
                       brandColor: const Color(0xFF95BF47),
-                      brandIcon: Icon(
-                        Icons.shopping_bag_outlined,
-                        color: const Color(0xFF95BF47),
-                        size: 22.sp,
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.shopify.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       onConnect: () => _openConnectModal(
                         context,
@@ -242,10 +245,13 @@ class _EcommerceIntegrationsContent extends StatelessWidget {
                           'Connect WordPress / WooCommerce via REST API Consumer Key and Consumer Secret.',
                       buttonLabel: 'Connect WooCommerce',
                       brandColor: const Color(0xFFA855F7),
-                      brandIcon: Icon(
-                        Icons.store_mall_directory_outlined,
-                        color: const Color(0xFFA855F7),
-                        size: 22.sp,
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.wocommarce.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       onConnect: () => _openConnectModal(
                         context,
@@ -264,10 +270,13 @@ class _EcommerceIntegrationsContent extends StatelessWidget {
                           'Sync your Daraz Seller Center catalog using Daraz Open Platform App credentials.',
                       buttonLabel: 'Connect Daraz',
                       brandColor: const Color(0xFFFF6A00),
-                      brandIcon: Icon(
-                        Icons.local_mall_outlined,
-                        color: const Color(0xFFFF6A00),
-                        size: 22.sp,
+                      brandIcon: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Assets.images.daraz.image(
+                          width: 32.r,
+                          height: 32.r,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       onConnect: () => _openConnectModal(
                         context,
