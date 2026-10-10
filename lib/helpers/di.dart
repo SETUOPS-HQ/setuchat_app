@@ -18,6 +18,15 @@ import '../features/manage/saved_replies/view_models/saved_replies_view_model.da
 import '../features/manage/view_models/manage_view_model.dart';
 import '../features/notification/view_models/notification_view_model.dart';
 import '../features/onboarding/view_models/onboarding_view_model.dart';
+import '../features/settings/account_settings/view_models/account_settings_view_model.dart';
+import '../features/settings/automation_workflows/view_models/automation_workflows_view_model.dart';
+import '../features/settings/channel_integrations/view_models/channel_integrations_view_model.dart';
+import '../features/settings/ecommerce_integrations/view_models/ecommerce_integrations_view_model.dart';
+import '../features/settings/courier_integrations/view_models/courier_integrations_view_model.dart';
+import '../features/settings/billing_payments/view_models/billing_payments_view_model.dart';
+import '../features/settings/general_preferences/view_models/general_preferences_view_model.dart';
+import '../features/settings/team_management/view_models/team_management_view_model.dart';
+import '../features/settings/view_models/settings_view_model.dart';
 import '../features/splash/view_models/splash_view_model.dart';
 
 final locator = GetIt.instance;
@@ -81,5 +90,32 @@ void diSetUp() {
   );
   locator.registerFactory<SavedRepliesViewModel>(
     () => SavedRepliesViewModel(),
+  );
+  locator.registerFactory<SettingsViewModel>(
+    () => SettingsViewModel(),
+  );
+  locator.registerFactory<AccountSettingsViewModel>(
+    () => AccountSettingsViewModel(),
+  );
+  locator.registerFactory<TeamManagementViewModel>(
+    () => TeamManagementViewModel(),
+  );
+  locator.registerFactory<BillingPaymentsViewModel>(
+    () => BillingPaymentsViewModel(),
+  );
+  locator.registerFactory<GeneralPreferencesViewModel>(
+    () => GeneralPreferencesViewModel(),
+  );
+  locator.registerFactory<AutomationWorkflowsViewModel>(
+    () => AutomationWorkflowsViewModel(),
+  );
+  locator.registerFactory<ChannelIntegrationsViewModel>(
+    () => ChannelIntegrationsViewModel(),
+  );
+  locator.registerFactory<EcommerceIntegrationsViewModel>(
+    () => EcommerceIntegrationsViewModel(),
+  );
+  locator.registerFactory<CourierIntegrationsViewModel>(
+    () => CourierIntegrationsViewModel(),
   );
 }

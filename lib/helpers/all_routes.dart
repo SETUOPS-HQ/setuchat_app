@@ -19,6 +19,18 @@ import 'package:setuchat/features/manage/products/presentation/products_screen.d
 import 'package:setuchat/features/manage/saved_replies/presentation/saved_replies_screen.dart';
 import 'package:setuchat/features/navigation_screen.dart';
 import 'package:setuchat/features/notification/presentation/notification_screen.dart';
+import 'package:setuchat/features/settings/account_settings/presentation/account_settings_screen.dart';
+import 'package:setuchat/features/settings/automation_workflows/presentation/automation_workflows_screen.dart';
+import 'package:setuchat/features/settings/channel_integrations/presentation/channel_integrations_screen.dart';
+import 'package:setuchat/features/settings/ecommerce_integrations/presentation/ecommerce_integrations_screen.dart';
+import 'package:setuchat/features/settings/courier_integrations/presentation/courier_integrations_screen.dart';
+import 'package:setuchat/features/settings/billing_payments/presentation/billing_payments_screen.dart';
+import 'package:setuchat/features/settings/general_preferences/presentation/general_preferences_screen.dart';
+import 'package:setuchat/features/settings/presentation/settings_screen.dart';
+import 'package:setuchat/features/settings/team_management/presentation/team_management_screen.dart';
+import 'package:setuchat/features/settings/help_center/presentation/help_center_screen.dart';
+import 'package:setuchat/features/settings/privacy_policy/presentation/privacy_policy_screen.dart';
+import 'package:setuchat/features/settings/terms_conditions/presentation/terms_conditions_screen.dart';
 import 'package:setuchat/features/splash/presentation/splash_screen.dart';
 import 'package:setuchat/onboarding/onboarding_screen.dart';
 
@@ -46,6 +58,18 @@ final class Routes {
   static const String customerProfileScreen = '/customer_profile_screen';
   static const String savedRepliesScreen = '/saved_replies_screen';
   static const String inboxScreen = '/inbox_screen';
+  static const String settingsScreen = '/settings_screen';
+  static const String accountSettingsScreen = '/account_settings_screen';
+  static const String teamManagementScreen = '/team_management_screen';
+  static const String billingPaymentsScreen = '/billing_payments_screen';
+  static const String generalPreferencesScreen = '/general_preferences_screen';
+  static const String automationWorkflowsScreen = '/automation_workflows_screen';
+  static const String channelIntegrationsScreen = '/channel_integrations_screen';
+  static const String ecommerceIntegrationsScreen = '/ecommerce_integrations_screen';
+  static const String courierIntegrationsScreen = '/courier_integrations_screen';
+  static const String helpCenterScreen = '/help_center_screen';
+  static const String privacyPolicyScreen = '/privacy_policy_screen';
+  static const String termsConditionsScreen = '/terms_conditions_screen';
 }
 
 final class RouteGenerator {
@@ -183,6 +207,78 @@ final class RouteGenerator {
       case Routes.inboxScreen:
         return _FadedTransitionRoute(
           widget: const NavigationScreen(initialIndex: 2),
+          settings: settings,
+        );
+
+      case Routes.settingsScreen:
+        return SmoothSlidePageRoute(
+          child: const SettingsScreen(),
+          settings: settings,
+        );
+
+      case Routes.accountSettingsScreen:
+        return SmoothSlidePageRoute(
+          child: const AccountSettingsScreen(),
+          settings: settings,
+        );
+
+      case Routes.teamManagementScreen:
+        return SmoothSlidePageRoute(
+          child: const TeamManagementScreen(),
+          settings: settings,
+        );
+
+      case Routes.billingPaymentsScreen:
+        return SmoothSlidePageRoute(
+          child: const BillingPaymentsScreen(),
+          settings: settings,
+        );
+
+      case Routes.generalPreferencesScreen:
+        return SmoothSlidePageRoute(
+          child: const GeneralPreferencesScreen(),
+          settings: settings,
+        );
+
+      case Routes.automationWorkflowsScreen:
+        return SmoothSlidePageRoute(
+          child: const AutomationWorkflowsScreen(),
+          settings: settings,
+        );
+
+      case Routes.channelIntegrationsScreen:
+        return SmoothSlidePageRoute(
+          child: const ChannelIntegrationsScreen(),
+          settings: settings,
+        );
+
+      case Routes.ecommerceIntegrationsScreen:
+        return SmoothSlidePageRoute(
+          child: const EcommerceIntegrationsScreen(),
+          settings: settings,
+        );
+
+      case Routes.courierIntegrationsScreen:
+        return SmoothSlidePageRoute(
+          child: const CourierIntegrationsScreen(),
+          settings: settings,
+        );
+
+      case Routes.helpCenterScreen:
+        return SmoothSlidePageRoute(
+          child: const HelpCenterScreen(),
+          settings: settings,
+        );
+
+      case Routes.privacyPolicyScreen:
+        return SmoothSlidePageRoute(
+          child: const PrivacyPolicyScreen(),
+          settings: settings,
+        );
+
+      case Routes.termsConditionsScreen:
+        return SmoothSlidePageRoute(
+          child: const TermsConditionsScreen(),
           settings: settings,
         );
 
